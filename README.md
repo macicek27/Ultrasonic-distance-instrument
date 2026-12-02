@@ -106,10 +106,58 @@ Firmware: https://micropython.org/download/RPI_PICO_W/
 | `asyncio` | souběžné úlohy (měření, displej, tlačítko) |
 
 **Vlastní moduly** (`src/`): `hcsr04.py`, `tm1637.py`, `rgb_led.py`, `relay.py`,
-`config.py`, `main.py`. 
+`config.py`, `main.py`.
+
+| Soubor | Třída | Co dělá |
+| :--- | :--- | :--- |
+| `hcsr04.py` | `HCSR04` | změří vzdálenost v cm, rozliší chybu senzoru a „nic v dosahu“ |
+| `tm1637.py` | `TM1637` | zobrazí číslo, desetinné číslo, `----` nebo `Err` |
+| `rgb_led.py` | `RgbLed` | nastaví barvu LED |
+| `relay.py` | `Relay` | sepne a rozepne relé |
+| `config.py` | – | piny, hranice vzdáleností, periody úloh |
+| `main.py` | – | hlavní program s úlohami `asyncio` |
+
+Tlačítko nemá vlastní třídu, stačí jeden `Pin` s interním pull-upem a jeho čtení v `main.py`.
 
 **Vývojové prostředí:** VS Code + rozšíření MicroPico (nahrávání kódu do Pica), dokumentace Sphinx (jen na PC).
 
+## Struktura repozitáře
+
+```
+src/      kód pro Pico
+tests/    testy součástek, diagnostika a demo se dvěma senzory
+docs/     zdroj Sphinx dokumentace
+images/   schémata zapojení
+wokwi/    schéma pro simulátor Wokwi
+```
+
+## Spuštění
+
+1. Ve VS Code otevřete kořenovou složku repozitáře a připojte Pico přes USB.
+2. Zvolte **MicroPico → Upload Project to Board**. Nahraje se obsah složky `src/`.
+3. Pico restartujte, `main.py` se spustí sám. Naměřené hodnoty se vypisují i do konzole.
+
+**Testy součástek:** otevřete soubor ze složky `tests/` a zvolte **MicroPico → Run Current File on Board**.
+V Picu musí být nahrané soubory ze `src/`.
+
+**Dokumentace tříd (Sphinx, na PC):**
+
+```bash
+pip install -r docs/requirements.txt
+```
+
+```bash
+sphinx-build -b html docs docs/_build/html
+```
+
+## Chybové stavy
+
+| Situace | Displej | RGB LED |
+| :--- | :--- | :--- |
+| senzor neodpovídá | `Err` | modrá |
+| nic v dosahu nebo mimo rozsah 2–400 cm | `----` | zelená |
+
+V obou případech je relé vypnuté.
 
 #### HC-SR04 – výsledky měření
 
@@ -130,4 +178,49 @@ Hodnoty jsou z displeje a konzole při běhu `main.py`, bez kalibrace.
 - Mírné podhodnocení (asi −0,6 %) odpovídá teplotní závislosti rychlosti zvuku – kód počítá s 343 m/s (20 °C).
 - Kalibrace je v `config.py` vypnutá (`CAL_SCALE = 1.0`, `CAL_OFFSET_CM = 0.0`), třída `HCSR04` ji ale umí.
 
+## Rozšíření: dva senzory a dva displeje (demo)
+
+Samostatné demo `tests/demo_two_displays.py` ukazuje dva senzory HC-SR04 najednou, každý na vlastním displeji.
+Hlavní program `main.py` se kvůli němu nemění.
+
+![Zapojení dvou senzorů](images/zapojeni_dva_senzory.svg)
+
+Navíc je potřeba druhý HC-SR04, druhý displej TM1637 a druhý dělič napětí (1 kΩ + 2 kΩ).
+
+| Pin Pica | Fyzický pin | Připojeno k | Poznámka |
+| :--- | :---: | :--- | :--- |
+| GP2 | 4 | displej 2 – CLK | displej napájet z 3V3 |
+| GP3 | 5 | displej 2 – DIO | |
+| GP12 | 16 | senzor 2 – Trig | |
+| GP13 | 17 | senzor 2 – Echo | **přes vlastní dělič** |
+
+**Jak demo funguje:**
+- Po spuštění ukáže displej 1 `1111` a displej 2 `2222`, aby šlo ověřit zapojení.
+- Senzory se střídají s pauzou 60 ms, aby jeden nezachytil ozvěnu druhého.
+- Zobrazuje se medián z posledních 5 měření, který odfiltruje jednotlivá chybná měření.
+- Konzole jednou za sekundu vypíše obě hodnoty a jejich rozdíl.
+- Displeje nejsou zapojené za sebou. TM1637 nemá adresu, takže by oba ukazovaly totéž.
+- Demo neřídí LED, relé ani tlačítko.
+
+**Spuštění:** v Picu musí být `config.py`, `hcsr04.py` a `tm1637.py`. Otevřete `tests/demo_two_displays.py` a zvolte
+**MicroPico → Run Current File on Board**. Ukončuje se klávesami Ctrl+C.
+
+Přesnost obou senzorů jde porovnat skriptem `tests/compare_sensors.py`. Pro zadanou skutečnou vzdálenost změří
+každý senzor 30× a vypíše minimum, maximum, průměr a chybu.
+
+## Omezení
+
+- Přesnost je ověřená v rozsahu 10–90 cm, větší vzdálenosti jsme po vypnutí kalibrace neměřili.
+- Malé, šikmé nebo měkké překážky odrážejí zvuk špatně a dosah zkracují.
+- Rychlost zvuku je v kódu pevná pro 20 °C, teplota se neměří.
+- Měření čeká na konec pulzu Echo nejdéle asi 30 ms a po tu dobu ostatní úlohy stojí.
+
+## Prezentace
+
+- Plakát: *(odkaz doplnit)*
+- Video: *(odkaz doplnit)*
+
+## Licence
+
+MIT, viz [LICENSE](LICENSE).
 
