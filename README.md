@@ -222,11 +222,15 @@ každý senzor 30× a vypíše minimum, maximum, průměr a chybu.
 
 ### Video 1 – jeden senzor (hlavní program)
 
-https://github.com/user-attachments/assets/188cc9ad-1448-4061-a384-94728e12fb65
+
+https://github.com/user-attachments/assets/56e652b1-7986-4754-b2dd-9adc166eb1d7
+
 
 ### Video 2 – dva senzory a dva displeje (demo)
 
-https://github.com/user-attachments/assets/c0b7c377-3525-4869-b882-ca3755e1fa57
+https://github.com/user-attachments/assets/a62ab523-8ce4-4f2b-92db-0be7e426927b
+
+
 ## Licence
 
 MIT, viz [LICENSE](LICENSE).
