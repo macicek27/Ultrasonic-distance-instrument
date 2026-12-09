@@ -1,7 +1,7 @@
 # Ultrasonic distance instrument
 
 > [!NOTE]
-> **Použití AI:** Při tvorbě projektu jsme využívali AI asistenta Claude (Anthropic). S jeho pomocí vznikla
+> **Použití AI:** Při tvorbě projektu jsme využívali AI asistenta Claude Opus 5.5 (Anthropic). S jeho pomocí vznikla
 > většina kódu (třídy součástek, hlavní program, testy a diagnostické skripty).
 > Sami jsme vybrali součástky, zapojili a oživili hardware, hledali chyby v zapojení, provedli všechna měření, udělali schémata zapojení, Wokwi diagram
 > a texty dokumentace.
