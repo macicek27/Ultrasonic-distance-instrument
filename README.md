@@ -19,6 +19,7 @@ Bezkontaktní měřič vzdálenosti s Raspberry Pi Pico W. Funguje jako parkovac
   (původně žlutá, ale ta na našem LED modulu nebyla vidět),
 - pod 30 cm sepne relé (např. výstražné světlo),
 - tlačítko HOLD zmrazí hodnotu na displeji.
+  V tomto projektu byla využita AI Claude Opus 5.5. 
 
 ## Součástky
 
@@ -218,7 +219,8 @@ každý senzor 30× a vypíše minimum, maximum, průměr a chybu.
 ## Prezentace
 
 - Plakát: *(odkaz doplnit)*
-- Video: *(odkaz doplnit)*
+- Video:  První s jedním senzorem: https://github.com/user-attachments/assets/188cc9ad-1448-4061-a384-94728e12fb65
+          Druhé s dvěmi senzory: https://github.com/user-attachments/assets/c0b7c377-3525-4869-b882-ca3755e1fa57
 
 ## Licence
 
