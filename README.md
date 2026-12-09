@@ -1,5 +1,13 @@
 # Ultrasonic distance instrument
 
+> [!NOTE]
+> **Použití AI:** Při tvorbě projektu jsme využívali AI asistenta Claude (Anthropic). S jeho pomocí vznikla
+> většina kódu (třídy součástek, hlavní program, testy a diagnostické skripty), schémata zapojení, Wokwi diagram
+> a texty dokumentace.
+> Sami jsme vybrali součástky, zapojili a oživili hardware, hledali chyby v zapojení, provedli všechna měření,
+> natočili videa a rozhodovali o úpravách (např. barvy LED, hranice vzdáleností, rozmístění na nepájivém poli).
+> Kód jsme prošli, otestovali na skutečném hardwaru a rozumíme mu.
+
 ## Tým
 
 | Člen | Zodpovědnost |
