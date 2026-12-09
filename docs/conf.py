@@ -22,6 +22,14 @@ import time  # noqa: E402
 for _name in ("sleep_us", "sleep_ms"):
     if not hasattr(time, _name):
         setattr(time, _name, lambda *_args: None)
+
+# main.py starts the program when it is imported (asyncio.run at the end).
+# For the documentation only the import is needed, so replace asyncio.run
+# with a function that just closes the coroutine without running it.
+import asyncio  # noqa: E402
+
+asyncio.run = lambda coro, *args, **kwargs: coro.close()
+
 autodoc_member_order = "bysource"
 
 language = "en"

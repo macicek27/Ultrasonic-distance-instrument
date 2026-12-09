@@ -13,3 +13,4 @@ Wiring and the timing plan are described in ``README.md`` in the repository.
    :caption: Contents
 
    api
+   program
