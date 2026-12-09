@@ -226,7 +226,9 @@ každý senzor 30× a vypíše minimum, maximum, průměr a chybu.
 
 ## Prezentace
 
-- Plakát: *(odkaz doplnit)*
+- Plakát:
+  <img width="1684" height="2382" alt="4 – A3, více textu@2x" src="https://github.com/user-attachments/assets/93e5e730-2ebf-4160-847c-b912b77b05a7" />
+
 
 ### Video 1 – jeden senzor (hlavní program)
 
