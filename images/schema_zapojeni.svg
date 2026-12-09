@@ -122,8 +122,8 @@
   <line x1="320" y1="545" x2="380" y2="545" stroke="#ef6c00" stroke-width="2"/>
   <line x1="380" y1="545" x2="380" y2="520" stroke="#ef6c00" stroke-width="2"/>
   <line x1="380" y1="520" x2="440" y2="520" stroke="#ef6c00" stroke-width="2"/>
-  <line x1="320" y1="570" x2="350" y2="570" stroke="#c62828" stroke-width="2"/>
-  <text x="355" y="574" fill="#c62828" font-weight="bold">+5V</text>
+  <line x1="320" y1="570" x2="350" y2="570" stroke="#ef6c00" stroke-width="2"/>
+  <text x="355" y="574" fill="#ef6c00" font-weight="bold">+3V3</text>
   <line x1="320" y1="595" x2="350" y2="595" stroke="#222" stroke-width="2"/>
   <use href="#gnd" x="350" y="595"/>
 
